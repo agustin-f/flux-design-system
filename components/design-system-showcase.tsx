@@ -7,7 +7,7 @@ import { TypographySection } from "./typography-section"
 import { GridSpecifications } from "./grid-specifications"
 import { SizesAndSpacings } from "./sizes-and-spacings"
 import { ShadowsSection } from "./shadows-section"
-import { ResponsiveTemplate } from "./responsive-template"
+import { PageTemplate } from "./page-template"
 import { ComponentsSection } from "./components-section"
 import { HeroSection } from "./hero-section"
 import { IconsSection } from "./icons-section"
@@ -49,7 +49,7 @@ export function DesignSystemShowcase() {
         </div>
 
         <div id="template">
-          <ResponsiveTemplate />
+          <PageTemplate />
         </div>
       </div>
 

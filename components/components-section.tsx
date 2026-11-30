@@ -67,11 +67,23 @@ const socials = [
 /* ---------- Select ---------- */
 const members = ["Mason Carter", "Ella Monroe", "Sophie Blake", "Liam Foster", "Chloe Hayes", "Aiden Brooks", "Zoe Parker"]
 
-function Select({ defaultOpen = false, defaultValue }: { defaultOpen?: boolean; defaultValue?: string }) {
+export function Select({
+  defaultOpen = false,
+  defaultValue,
+  placeholder = "Select a guitar member.",
+  options = members,
+  className,
+}: {
+  defaultOpen?: boolean
+  defaultValue?: string
+  placeholder?: string
+  options?: string[]
+  className?: string
+}) {
   const [open, setOpen] = useState(defaultOpen)
   const [value, setValue] = useState<string | undefined>(defaultValue)
   return (
-    <div className="relative w-full max-w-[320px]">
+    <div className={cn("relative w-full max-w-[320px]", className)}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -83,7 +95,7 @@ function Select({ defaultOpen = false, defaultValue }: { defaultOpen?: boolean; 
         )}
       >
         <span className={value ? "text-[var(--mono-500)]" : "text-[var(--color-text-tertiary)]"}>
-          {value ?? "Select a guitar member."}
+          {value ?? placeholder}
         </span>
         {open ? (
           <ChevronUp className="size-5 text-[var(--color-bg-primary)]" />
@@ -96,7 +108,7 @@ function Select({ defaultOpen = false, defaultValue }: { defaultOpen?: boolean; 
           role="listbox"
           className="absolute z-10 mt-1.5 w-full rounded-[var(--radius-md)] bg-[var(--color-bg-surface)] py-1 shadow-[var(--shadow-lg)]"
         >
-          {members.map((m) => (
+          {options.map((m) => (
             <li key={m}>
               <button
                 type="button"
@@ -122,7 +134,7 @@ function Select({ defaultOpen = false, defaultValue }: { defaultOpen?: boolean; 
 /* ---------- Checkbox & Radio ---------- */
 type CheckState = "unchecked" | "checked" | "indeterminate"
 
-function Checkbox({ initial, label }: { initial: CheckState; label: string }) {
+export function Checkbox({ initial, label }: { initial: CheckState; label: string }) {
   const [state, setState] = useState<CheckState>(initial)
   const on = state !== "unchecked"
   return (
@@ -168,7 +180,7 @@ function RadioGroup() {
 }
 
 /* ---------- Product card ---------- */
-function ProductCard({
+export function ProductCard({
   selected = false,
   liked: likedInitial = false,
   layout = "vertical",
