@@ -21,12 +21,12 @@ export function CopyButton({ value, label }: CopyButtonProps) {
   return (
     <Button
       variant="ghost"
-      size="sm"
+      size="icon-sm"
       onClick={handleCopy}
-      className="h-6 px-2 text-xs hover:bg-gray-800"
+      className="size-6"
       title={`Copy ${label || value}`}
     >
-      {copied ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3 text-gray-700" />}
+      {copied ? <Check className="h-3 w-3 text-green-500" /> : <Copy className="h-3 w-3 text-[var(--color-text-secondary)]" />}
     </Button>
   )
 }

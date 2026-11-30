@@ -12,7 +12,7 @@ const firaSans = Fira_Sans({
 
 export const metadata: Metadata = {
   title: "FLUX Design System",
-  description: "Proyecto exploratorio centrado en la creación de un sistema de diseño escalable basado en tokens, con sincronización hacia el front-end. La propuesta busca explorar coherencia visual, contraste y flexibilidad entre modos claros y oscuros.",
+  description: "Flux, design system basado en tokens con modos claro y oscuro. Los tokens se exportan desde Figma y se convierten en variables CSS.",
   generator: "v0.app",
 }
 

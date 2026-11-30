@@ -2,19 +2,23 @@
 
 import { CopyButton } from "./copy-button"
 
-const desktopHierarchy = [
-  { name: "Heading 1", size: "48px / 3rem", weight: "Bold", className: "text-3xl font-bold" },
-  { name: "Heading 2", size: "32px / 2rem", weight: "Semibold", className: "text-2xl font-semibold" },
-  { name: "Heading 3", size: "24px / 1.5rem", weight: "Medium", className: "text-xl font-medium" },
-  { name: "Subtitle 1", size: "16px / 1rem", weight: "Regular", className: "text-base" },
-]
+import tokens from "@/tokens/flux.tokens.json"
 
-const responsiveHierarchy = [
-  { name: "Heading 1", size: "32px / 2rem", weight: "Bold", className: "text-2xl font-bold" },
-  { name: "Heading 2", size: "24px / 1.5rem", weight: "Semibold", className: "text-xl font-semibold" },
-  { name: "Heading 3", size: "20px / 1.25rem", weight: "Medium", className: "text-lg font-medium" },
-  { name: "Subtitle 1", size: "14px / 0.875rem", weight: "Regular", className: "text-sm" },
-]
+// Escala tipográfica de Figma: base 16px, ratio 1.25 (Fira Sans).
+const labels: Record<string, { name: string; weight: number }> = {
+  "heading-1": { name: "Heading 1", weight: 700 },
+  "heading-2": { name: "Heading 2", weight: 700 },
+  "heading-3": { name: "Heading 3", weight: 600 },
+  "subtitle-1": { name: "Subtitle 1", weight: 600 },
+  "subtitle-2": { name: "Subtitle 2", weight: 500 },
+  "body-1": { name: "Body 1", weight: 400 },
+  "body-2": { name: "Body 2", weight: 400 },
+  "body-3": { name: "Body 3", weight: 400 },
+}
+const typeScale = Object.entries(tokens.typography.scale as Record<string, { $value: string }>).map(([key, t]) => {
+  const px = parseInt(t.$value)
+  return { key, ...labels[key], px, rem: `${(px / 16).toFixed(3).replace(/0+$/, "").replace(/\.$/, "")}rem` }
+})
 
 export function TypographySection() {
   return (
@@ -44,40 +48,23 @@ export function TypographySection() {
         </div>
       </div>
 
-      {/* Headings Hierarchy */}
-      <div className="grid grid-cols-2 gap-8">
+      {/* Type scale */}
+      <div className="space-y-4">
+        <p className="text-xs text-[var(--color-text-secondary)] uppercase tracking-wider">
+          Type scale · base 16px · ratio {tokens.typography.ratio.$value}
+        </p>
         <div className="space-y-4">
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">Desktop Hierarchy</p>
-          <div className="space-y-3">
-            {desktopHierarchy.map((item) => (
-              <div key={item.name} className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <p className={item.className}>{item.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {item.size} - {item.weight}
-                  </p>
-                </div>
-                <CopyButton value={item.size} label={item.name} />
+          {typeScale.map((item) => (
+            <div key={item.key} className="flex items-baseline justify-between gap-4 border-b border-[var(--color-border-primary)] pb-3">
+              <p style={{ fontSize: `var(--font-size-${item.key})`, fontWeight: item.weight, lineHeight: 1.2 }}>{item.name}</p>
+              <div className="flex items-center gap-2 shrink-0">
+                <p className="text-xs text-[var(--color-text-secondary)]">
+                  {item.px}px / {item.rem}
+                </p>
+                <CopyButton value={`var(--font-size-${item.key})`} label={item.name} />
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-4">
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">Responsive Hierarchy</p>
-          <div className="space-y-3">
-            {responsiveHierarchy.map((item) => (
-              <div key={item.name} className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <p className={item.className}>{item.name}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {item.size} - {item.weight}
-                  </p>
-                </div>
-                <CopyButton value={item.size} label={item.name} />
-              </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

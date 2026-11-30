@@ -5,21 +5,21 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { CopyButton } from "./copy-button"
-import { Upload } from "lucide-react"
+import { PlusCircle, Upload } from "lucide-react"
 
 const buttonCode = `import { Button } from "@/components/ui/button"
 
-// Primary Button
-<Button>Primary Button</Button>
+// Variantes (mismos tokens que en Figma)
+<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="tertiary">Tertiary</Button>
 
-// Secondary Button
-<Button variant="secondary">Secondary Button</Button>
+// Tamaños: sm · md (default) · lg
+<Button size="sm">Small</Button>
+<Button size="lg">Large</Button>
 
-// Tertiary Button
-<Button variant="tertiary">Tertiary Button</Button>
-
-// Disabled Button
-<Button disabled>Disabled Button</Button>`
+// Estados: hover y focus usan tokens; disabled = 70 % de opacidad
+<Button disabled>Disabled</Button>`
 
 const inputCode = `import { Input } from "@/components/ui/input"
 
@@ -90,10 +90,24 @@ export function ComponentsSection() {
         </div>
 
         <div className="bg-card border border-border rounded-lg p-6">
-          <div className="flex flex-wrap gap-3 mb-4">
-            <Button>Primary Button</Button>
-            <Button variant="secondary">Secondary Button</Button>
-            <Button disabled>Disabled Button</Button>
+          <div className="space-y-6">
+            {(["primary", "secondary", "tertiary"] as const).map((variant) => (
+              <div key={variant} className="flex flex-wrap items-center gap-4">
+                <p className="w-24 text-sm font-medium capitalize">{variant}</p>
+                {(["sm", "md", "lg"] as const).map((size) => (
+                  <Button key={size} variant={variant} size={size}>
+                    Button CTA <PlusCircle />
+                  </Button>
+                ))}
+              </div>
+            ))}
+            <div className="flex flex-wrap items-center gap-4">
+              <p className="w-24 text-sm font-medium">States</p>
+              <Button>Default</Button>
+              <Button variant="active">Active</Button>
+              <Button disabled>Disabled</Button>
+              <p className="text-xs text-[var(--color-text-secondary)]">Hover y focus (Tab) en cualquier botón.</p>
+            </div>
           </div>
         </div>
 

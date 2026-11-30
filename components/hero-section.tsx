@@ -116,7 +116,7 @@ export function HeroSection() {
               </div>
             </div>
             <p className="text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 mt-6">
-           Flux is an exploratory project developing a scalable token-based design system, testing visual coherence and light/dark modes. Current components and data are temporary examples.
+           Flux is a token-based design system with light and dark modes. Every color, spacing and radius on this page comes from tokens exported from Figma.
             </p>
           </div>
 

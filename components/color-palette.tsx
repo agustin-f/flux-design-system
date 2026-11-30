@@ -1,164 +1,104 @@
 "use client"
 
+import tokens from "@/tokens/flux.tokens.json"
 import { CopyButton } from "./copy-button"
 
-const monoColors = [
-  { name: "mono-50", value: "#eff6ff", hex: "#eff6ff" },
-  { name: "mono-100", value: "#dbeafe", hex: "#dbeafe" },
-  { name: "mono-200", value: "#bfdbfe", hex: "#bfdbfe" },
-  { name: "mono-300", value: "#93c5fd", hex: "#93c5fd" },
-  { name: "mono-400", value: "#60a5fa", hex: "#60a5fa" },
-  { name: "mono-500", value: "#3b82f6", hex: "#3b82f6" },
-  { name: "mono-600", value: "#2563eb", hex: "#2563eb" },
-  { name: "mono-700", value: "#1d4ed8", hex: "#1d4ed8" },
-  { name: "mono-800", value: "#1e40af", hex: "#1e40af" },
-  { name: "mono-900", value: "#1e3a8a", hex: "#1e3a8a" },
-]
+// Todos los valores salen de tokens/flux.tokens.json (exportado desde Figma).
+const primitives = tokens.primitives.color as Record<string, { $value: string }>
+const swatches = (prefix: string) =>
+  Object.entries(primitives)
+    .filter(([name]) => name.startsWith(prefix) && !name.endsWith("-alt"))
+    .map(([name, t]) => ({ name, hex: t.$value }))
 
-const grayColors = [
-  { name: "gray-50", value: "#f9fafb", hex: "#f9fafb" },
-  { name: "gray-100", value: "#f3f4f6", hex: "#f3f4f6" },
-  { name: "gray-200", value: "#e5e7eb", hex: "#e5e7eb" },
-  { name: "gray-300", value: "#d1d5db", hex: "#d1d5db" },
-  { name: "gray-400", value: "#9ca3af", hex: "#9ca3af" },
-  { name: "gray-500", value: "#6b7280", hex: "#6b7280" },
-  { name: "gray-600", value: "#4b5563", hex: "#4b5563" },
-  { name: "gray-700", value: "#374151", hex: "#374151" },
-  { name: "gray-800", value: "#1f2937", hex: "#1f2937" },
-  { name: "gray-900", value: "#111827", hex: "#111827" },
-  { name: "gray-950", value: "#030712", hex: "#030712" },
-]
+const monoColors = swatches("mono-")
+const grayColors = swatches("gray-")
 
-const borderColors = [
-  { name: "border-primary", value: "#374151", hex: "#374151" },
-  { name: "border-accent", value: "#2563eb", hex: "#2563eb" },
-  { name: "border-dark", value: "#1e3a8a", hex: "#1e3a8a" },
-]
+// "{color.mono-200}" → { ref: "mono-200", hex: "#B0C7FF" }
+const resolve = (value: string) => {
+  const match = value.match(/^\{color\.([\w-]+)\}$/)
+  return match ? { ref: match[1], hex: primitives[match[1]].$value } : { ref: null, hex: value }
+}
+
+const themeLight = tokens.themes.light as Record<string, { $value: string }>
+const themeDark = tokens.themes.dark as Record<string, { $value: string }>
+const themeTokens = Object.keys(themeLight).map((name) => ({
+  name,
+  light: resolve(themeLight[name].$value),
+  dark: resolve(themeDark[name].$value),
+}))
+
+const gradient = tokens.primitives.gradient.accent.$value.replace(/\{color\.([\w-]+)\}/g, (_, n) => primitives[n].$value)
+
+function Swatch({ name, hex }: { name: string; hex: string }) {
+  return (
+    <div className="space-y-2">
+      <div className="h-20 rounded-[var(--radius-md)] border border-[var(--color-border-primary)]" style={{ backgroundColor: hex }} />
+      <div className="text-xs flex items-center justify-between">
+        <div>
+          <p className="font-medium">{name}</p>
+          <p className="text-[var(--color-text-secondary)]">{hex}</p>
+        </div>
+        <CopyButton value={hex} label={name} />
+      </div>
+    </div>
+  )
+}
 
 export function ColorPalette() {
   return (
     <section className="space-y-8">
-      <h2 className="text-xl font-semibold border-b border-gray-700 pb-2">Colours</h2>
+      <h2 className="text-xl font-semibold border-b border-[var(--color-border-primary)] pb-2">Colours</h2>
 
-      {/* Monocromos (Blues) */}
       <div className="space-y-4">
-        <h3 className="text-lg font-medium">Monocromos</h3>
+        <h3 className="text-lg font-medium">Monocromos · primitivos</h3>
         <div className="grid grid-cols-5 gap-4">
-          {monoColors.slice(0, 5).map((color) => (
-            <div key={color.name} className="space-y-2">
-              <div className="h-20 rounded-lg border border-gray-700" style={{ backgroundColor: color.value }} />
-              <div className="text-xs flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{color.name}</p>
-                  <p className="text-gray-400">{color.hex}</p>
-                </div>
-                <CopyButton value={color.hex} label={color.name} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-5 gap-4">
-          {monoColors.slice(5).map((color) => (
-            <div key={color.name} className="space-y-2">
-              <div className="h-20 rounded-lg border border-gray-700" style={{ backgroundColor: color.value }} />
-              <div className="text-xs flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{color.name}</p>
-                  <p className="text-gray-400">{color.hex}</p>
-                </div>
-                <CopyButton value={color.hex} label={color.name} />
-              </div>
-            </div>
+          {monoColors.map((c) => (
+            <Swatch key={c.name} {...c} />
           ))}
         </div>
       </div>
 
-      {/* Gradient */}
       <div className="space-y-4">
         <h3 className="text-lg font-medium">Gradient</h3>
-        <div
-          className="h-20 rounded-lg"
-          style={{
-            background: "linear-gradient(90deg, #60a5fa 0%, #a855f7 50%, #ec4899 100%)",
-          }}
-        />
+        <div className="h-20 rounded-[var(--radius-md)]" style={{ background: gradient }} />
         <div className="flex items-center justify-between">
-          <p className="text-xs text-gray-400">gradient(90deg, mono-400, purple-500, pink-500)</p>
-          <CopyButton value="linear-gradient(90deg, #60a5fa 0%, #a855f7 50%, #ec4899 100%)" label="gradient" />
+          <p className="text-xs text-[var(--color-text-secondary)]">gradient-accent · mono-400 → #CE4F51</p>
+          <CopyButton value={gradient} label="gradient" />
         </div>
       </div>
 
-      {/* Gray Scale */}
       <div className="space-y-4">
-        <h3 className="text-lg font-medium">Gray</h3>
+        <h3 className="text-lg font-medium">Gray · primitivos</h3>
         <div className="grid grid-cols-4 gap-4">
-          {grayColors.slice(0, 4).map((color) => (
-            <div key={color.name} className="space-y-2">
-              <div className="h-20 rounded-lg border border-gray-700" style={{ backgroundColor: color.value }} />
-              <div className="text-xs flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{color.name}</p>
-                  <p className="text-gray-400">{color.hex}</p>
-                </div>
-                <CopyButton value={color.hex} label={color.name} />
-              </div>
-            </div>
+          {grayColors.map((c) => (
+            <Swatch key={c.name} {...c} />
           ))}
-        </div>
-        <div className="grid grid-cols-4 gap-4">
-          {grayColors.slice(4, 8).map((color) => (
-            <div key={color.name} className="space-y-2">
-              <div className="h-20 rounded-lg border border-gray-700" style={{ backgroundColor: color.value }} />
-              <div className="text-xs flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{color.name}</p>
-                  <p className="text-gray-400">{color.hex}</p>
-                </div>
-                <CopyButton value={color.hex} label={color.name} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="grid grid-cols-4 gap-4">
-          {grayColors.slice(8).map((color) => (
-            <div key={color.name} className="space-y-2">
-              <div className="h-20 rounded-lg border border-gray-700" style={{ backgroundColor: color.value }} />
-              <div className="text-xs flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{color.name}</p>
-                  <p className="text-gray-400">{color.hex}</p>
-                </div>
-                <CopyButton value={color.hex} label={color.name} />
-              </div>
-            </div>
-          ))}
-          <div className="space-y-2">
-            <div className="h-20 rounded-lg border border-gray-700 bg-white" />
-            <div className="text-xs flex items-center justify-between">
-              <div>
-                <p className="font-medium text-gray-900">white</p>
-                <p className="text-gray-600">#ffffff</p>
-              </div>
-              <CopyButton value="#ffffff" label="white" />
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Borders */}
       <div className="space-y-4">
-        <h3 className="text-lg font-medium">Borders</h3>
-        <div className="grid grid-cols-3 gap-4">
-          {borderColors.map((color) => (
-            <div key={color.name} className="space-y-2">
-              <div className="h-20 rounded-lg" style={{ backgroundColor: color.value }} />
-              <div className="text-xs flex items-center justify-between">
-                <div>
-                  <p className="font-medium">{color.name}</p>
-                  <p className="text-gray-400">{color.hex}</p>
-                </div>
-                <CopyButton value={color.hex} label={color.name} />
+        <h3 className="text-lg font-medium">Tokens de tema · Light / Dark</h3>
+        <p className="text-sm text-[var(--color-text-secondary)]">
+          Los componentes solo usan estos tokens. Cada uno apunta a un primitivo distinto según el modo.
+        </p>
+        <div className="rounded-[var(--radius-lg)] border border-[var(--color-border-primary)] overflow-hidden">
+          {themeTokens.map((t) => (
+            <div
+              key={t.name}
+              className="grid grid-cols-[1.4fr_1fr_1fr] items-center gap-4 px-4 py-3 border-b border-[var(--color-border-primary)] last:border-b-0 text-sm"
+            >
+              <div className="flex items-center gap-2">
+                <code className="font-medium">{t.name}</code>
+                <CopyButton value={`var(--${t.name})`} label={t.name} />
               </div>
+              {[t.light, t.dark].map((v, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <span className="size-5 rounded-[var(--radius-sm)] border border-[var(--color-border-primary)]" style={{ backgroundColor: v.hex }} />
+                  <span className="text-[var(--color-text-secondary)]">
+                    {i === 0 ? "Light" : "Dark"}: {v.ref ?? v.hex}
+                  </span>
+                </div>
+              ))}
             </div>
           ))}
         </div>
