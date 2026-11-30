@@ -286,24 +286,28 @@
       "$type": "number",
       "$value": 1.25
     },
+    "line-height": {
+      "$type": "number",
+      "$value": 1.25
+    },
     "scale": {
-      "heading-1": {
+      "h1": {
         "$type": "dimension",
         "$value": "61px"
       },
-      "heading-2": {
+      "h2": {
         "$type": "dimension",
         "$value": "49px"
       },
-      "heading-3": {
+      "h3": {
         "$type": "dimension",
         "$value": "39px"
       },
-      "subtitle-1": {
+      "h4": {
         "$type": "dimension",
         "$value": "31px"
       },
-      "subtitle-2": {
+      "h5": {
         "$type": "dimension",
         "$value": "25px"
       },
@@ -319,6 +323,66 @@
         "$type": "dimension",
         "$value": "13px"
       }
+    }
+  },
+  "shadows": {
+    "light": {
+      "shadow-xs": {
+        "$type": "shadow",
+        "$value": "0px 1px 2px 0px rgba(16, 24, 40, 0.05)"
+      },
+      "shadow-sm": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.4), 0px 6px 6px -6px rgba(0, 0, 0, 0.16)"
+      },
+      "shadow-md": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.4), 0px 12px 12px -6px rgba(0, 0, 0, 0.16)"
+      },
+      "shadow-lg": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.4), 0px 8px 24px -6px rgba(0, 0, 0, 0.16)"
+      },
+      "shadow-xl": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.2), 0px 0px 32px -8px rgba(0, 0, 0, 0.12), 0px 32px 32px -8px rgba(0, 0, 0, 0.08)"
+      }
+    },
+    "dark": {
+      "shadow-xs": {
+        "$type": "shadow",
+        "$value": "0px 1px 2px 0px rgba(16, 24, 40, 0.05)"
+      },
+      "shadow-sm": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.56), 0px 6px 6px -6px rgba(0, 0, 0, 0.64)"
+      },
+      "shadow-md": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.56), 0px 12px 12px -6px rgba(0, 0, 0, 0.64)"
+      },
+      "shadow-lg": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.56), 0px 24px 24px -6px rgba(0, 0, 0, 0.64)"
+      },
+      "shadow-xl": {
+        "$type": "shadow",
+        "$value": "0px 0px 1px 0px rgba(0, 0, 0, 0.72), 0px 48px 48px -6px rgba(0, 0, 0, 0.88)"
+      }
+    }
+  },
+  "grid": {
+    "desktop": {
+      "columns": 12,
+      "column-width": "65px",
+      "gutter": "30px",
+      "width": "1110px"
+    },
+    "responsive": {
+      "columns": 6,
+      "column-width": "40px",
+      "gutter": "10px",
+      "width": "290px"
     }
   }
 }

@@ -18,6 +18,7 @@ export function Navigation() {
   const foundationItems = [
     { label: "Colors", href: "#colors" },
     { label: "Typography", href: "#typography" },
+    { label: "Icons", href: "#icons" },
     { label: "Grid", href: "#grid" },
     { label: "Spacing", href: "#spacing" },
     { label: "Shadows", href: "#shadows" },

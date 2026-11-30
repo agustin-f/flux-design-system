@@ -10,6 +10,7 @@ import { ShadowsSection } from "./shadows-section"
 import { ResponsiveTemplate } from "./responsive-template"
 import { ComponentsSection } from "./components-section"
 import { HeroSection } from "./hero-section"
+import { IconsSection } from "./icons-section"
 
 export function DesignSystemShowcase() {
   return (
@@ -25,6 +26,10 @@ export function DesignSystemShowcase() {
 
         <div id="colors">
           <ColorPalette />
+        </div>
+
+        <div id="icons">
+          <IconsSection />
         </div>
 
         <div id="grid">

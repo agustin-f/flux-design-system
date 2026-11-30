@@ -17,20 +17,27 @@ const block = (selector, entries) => {
   lines.push("}", "")
 }
 
-const { primitives, themes, typography } = tokens
+const { primitives, themes, typography, shadows, grid } = tokens
 
 block(":root", [
   ...Object.entries(primitives.color).map(([k, t]) => [k, t.$value]),
   ...Object.entries(primitives.spacing).map(([k, t]) => [k, t.$value]),
   ...Object.entries(primitives.radius).map(([k, t]) => [k, t.$value]),
   ["gradient-accent", toCss(primitives.gradient.accent.$value)],
+  ["font-family-base", `"${typography["font-family"].$value}"`],
   ["font-size-base", typography.base.$value],
+  ["line-height-base", typography["line-height"].$value],
   ...Object.entries(typography.scale).map(([k, t]) => [`font-size-${k}`, t.$value]),
+  ...Object.entries(grid).flatMap(([bp, g]) => Object.entries(g).map(([k, v]) => [`grid-${bp}-${k}`, v])),
   // Tema claro por defecto
   ...Object.entries(themes.light).map(([k, t]) => [k, toCss(t.$value)]),
+  ...Object.entries(shadows.light).map(([k, t]) => [k, t.$value]),
 ])
 
-block(".dark", Object.entries(themes.dark).map(([k, t]) => [k, toCss(t.$value)]))
+block(".dark", [
+  ...Object.entries(themes.dark).map(([k, t]) => [k, toCss(t.$value)]),
+  ...Object.entries(shadows.dark).map(([k, t]) => [k, t.$value]),
+])
 
 const header = `/* Flux Design System v${tokens.version} — archivo generado por scripts/build-tokens.mjs.\n   No editar a mano: la fuente es tokens/flux.tokens.json (exportado desde Figma). */\n\n`
 writeFileSync(join(root, "app/tokens.css"), header + lines.join("\n"))
